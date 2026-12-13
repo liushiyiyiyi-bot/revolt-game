@@ -1,0 +1,117 @@
+/* The HUD is informational. No screen-space control can advance a task. */
+.playing:not(.menu-open),.playing:not(.menu-open) *{cursor:default!important}
+.playing:not(.menu-open) #world.object-hover{cursor:pointer!important}
+.playing:not(.menu-open) #world.turning-view{cursor:grabbing!important}
+.playing:not(.menu-open) header,.playing:not(.menu-open) #hud{pointer-events:none}
+.menu-open,.menu-open *{cursor:auto}
+.menu-open button,.overlay button{cursor:pointer}
+#crosshair{display:none!important}
+#navBtn{display:none!important}
+.mission{width:255px!important;padding:22px!important;top:110px!important}
+.mission h1{font-size:24px!important}
+.mission #stageDescription{font-size:12px;line-height:1.8}
+.mission .batch{margin-top:16px}
+#flowBtn{display:none}
+.inventory{width:auto!important;min-width:380px;max-width:550px;padding:14px 20px!important;bottom:20px!important;pointer-events:none}
+#toolSlots{color:#b9d7d7;font-size:12px;padding:8px 0;min-height:28px}
+.inventory-label{gap:24px;display:flex}
+#context{pointer-events:none;top:56%!important;left:50%;max-width:370px;text-align:center}
+#targetName{font-size:17px;background:#0c202bce;padding:8px 15px;border-radius:7px}
+#targetHint{background:#0c202b99;padding:5px 10px;border-radius:4px;font-size:12px}
+#travelHint{position:fixed;right:28px;top:118px;display:flex;align-items:center;gap:18px;border-radius:12px;padding:19px 24px;pointer-events:none}
+#travelHint[hidden]{display:none}
+#travelHint small{color:#a2c5c6;display:block;font-size:11px}
+#travelHint strong{display:block;font-size:15px;margin-top:7px}
+#directionArrow{display:inline-block;font-size:34px;color:#7cedd0}
+.playing:not(.menu-open) .top-actions{visibility:hidden}
+.intro-note:after{content:'';}
+@media(max-width:800px){.mission{width:205px!important;left:14px!important;padding:16px!important}.inventory{min-width:330px;max-width:90vw}#travelHint{right:14px;top:100px;padding:12px}.mission h1{font-size:20px!important}}
+
+/* SHIELD-inspired static scan-cut typography. No flashing or animated jitter. */
+@font-face{font-family:RevoltOrbitron;src:url('./assets/fonts/tech-latin.ttf') format('truetype');font-weight:400 900;font-style:normal;font-display:block}
+@font-face{font-family:RevoltCN;src:url('./assets/fonts/tech-cn.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+:root{--tech-font:"Rockwell Extra Bold","Rockwell","Georgia","Heiti SC","PingFang SC","Microsoft YaHei",serif;font-family:var(--tech-font);font-synthesis:weight}
+body,button,input,select,textarea,kbd,.batch strong{font-family:var(--tech-font)}
+body{font-weight:600;letter-spacing:.035em}
+button,select,.eyebrow,.mission-heading,.batch,.live,.controls,.inventory-label{font-weight:700}
+.brand>div,.intro-copy h1,.intro-image strong,.intro-meta strong,.modal h2,.metrics strong,.mission h1,#areaLabel,#targetName{font-family:var(--tech-font);font-weight:900;letter-spacing:.055em}
+.brand>div,.intro-copy h1,.intro-image strong,.modal h2{filter:url(#type-cut-display)}
+.mission h1,#areaLabel,#targetName,.intro-meta strong,.metrics strong,.batch strong{filter:url(#type-cut-medium)}
+.brand small,.live,.eyebrow,.mission p,.mission-heading,#objectives li,.batch,.inventory-label,#toolSlots,.controls,#targetHint,.intro-copy>p,.intro-meta span,.sample-label,.intro-note,.intro-image p,.intro-image span,.modal p,.guide-grid,.flow-item,.metrics,.modal label,.top-actions,button,#toast,#travelHint{filter:url(#type-cut-small)}
+.brand small{font-weight:700}
+.mission.glass{
+ width:clamp(176px,17vw,210px)!important;
+ left:18px;top:96px!important;padding:14px!important;
+ border-radius:5px 14px 5px 14px;
+ background:linear-gradient(135deg,rgba(12,32,40,.38),rgba(12,27,35,.22));
+ border:1px solid rgba(150,226,214,.25);
+ box-shadow:inset 2px 0 0 #79efd13b,0 4px 18px #00000010;
+ backdrop-filter:blur(2px);
+ max-height:calc(100vh - 245px);overflow:auto;
+ text-shadow:0 1px 3px #06181de6;
+}
+.mission .eyebrow{font-size:9px;letter-spacing:.035em;gap:5px}
+.mission .progress-track{margin:11px 0 14px;height:2px}
+.mission h1{font-size:18px!important;line-height:1.38;margin:0 0 8px}
+.mission #stageDescription{font-size:11px;line-height:1.6;color:#d3e4e6;margin:0 0 14px}
+.mission-heading{font-size:10px;color:#d1e3e4;letter-spacing:.03em}
+.mission #objectives{margin:8px 0 10px}
+.mission #objectives li{font-size:11px;line-height:1.5;padding:6px 0 6px 17px;color:#c3d8db}
+.mission #objectives li.active{color:#f3fffd;font-weight:800}
+.mission #objectives li.done{color:#98d7c6}
+.mission #objectives li:before{width:6px;height:6px;top:11px}
+.mission #objectives li.done:before{top:7px}
+.mission .batch{margin-top:7px;padding:9px 0 4px;border-bottom:0;border-top:1px solid #b1e9dc24;color:#c3dadc;font-size:9px}
+.mission .batch strong{font-size:11px;letter-spacing:.12em}
+.inventory.glass{background:linear-gradient(135deg,#13283266,#10212a3d);backdrop-filter:blur(3px);box-shadow:0 4px 18px #0002}
+#travelHint.glass{background:#10283266;backdrop-filter:blur(2px)}
+@media(max-width:800px){.mission.glass{width:176px!important;left:12px;top:85px!important;padding:11px!important}.mission h1{font-size:16px!important}.mission #stageDescription{font-size:10px}.mission #objectives li{font-size:10px}}
+@media(max-height:650px){.mission.glass{top:78px!important;padding:10px!important;max-height:calc(100vh - 210px)}.mission .progress-track{margin:8px 0 10px}.mission #stageDescription{margin-bottom:9px}.mission #objectives li{padding-top:4px;padding-bottom:4px}}
+
+/* One embedded type system for every UI string, including dynamic dialogs. */
+:root{--tech-font:RevoltOrbitron,RevoltCN,sans-serif}
+body,body *{font-family:var(--tech-font)!important}
+.mission p,#objectives li,.modal p,.intro-copy>p,#toolSlots,#targetHint{font-weight:400;letter-spacing:.055em}
+.brand small,.intro-note,.controls,.eyebrow,.inventory-label{letter-spacing:.065em}
+
+/* Only this disclosure control is interactive; tasks still require real objects. */
+#missionToggle{position:fixed;left:18px;top:96px;z-index:8;min-height:34px;padding:8px 12px;background:#102832cc;border:1px solid #79efd16b;border-radius:6px 12px 6px 12px;color:#b5ffe9;font-size:11px;pointer-events:auto!important;cursor:pointer!important;backdrop-filter:blur(4px)}
+#missionToggle:hover{background:#244b50ee;border-color:#a4ffe4}
+#missionPanel.mission{top:138px!important;max-height:calc(100vh - 285px);pointer-events:auto!important}
+#missionPanel[hidden]{display:none!important}
+#missionPanel.mission{display:flex;flex-direction:column;overflow:hidden}
+.mission-content{min-height:0;overflow:auto;scrollbar-width:thin}
+.movement-help{flex:none;margin-top:10px;padding-top:9px;border-top:1px solid #b1e9dc40}
+.movement-help h2{margin:0 0 7px;color:#a9d4d0;font-size:10px;font-weight:600;filter:none}
+.movement-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:11px;color:#e4fffa}
+.movement-grid>span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.movement-grid kbd{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:24px;height:23px;padding:0;border:1px solid #8cdbca80;border-radius:4px;background:#102832b3;color:#a4ffe4;font-size:11px;line-height:1;filter:none}
+html[lang=en] .movement-grid{font-size:9px;letter-spacing:0}
+@media(max-width:800px){#missionToggle{left:12px;top:85px}#missionPanel.mission{top:127px!important}}
+@media(max-height:650px){#missionToggle{top:78px}#missionPanel.mission{top:119px!important;max-height:calc(100vh - 250px)}}
+
+/* Read-only results sit outside the central work area and never catch clicks. */
+#resultsPanel{position:fixed;right:18px;top:138px;width:216px;max-height:calc(100vh - 260px);overflow:hidden;padding:15px;border:1px solid #9cded961;border-radius:14px 5px 14px 5px;background:linear-gradient(145deg,#264954ad,#122c3c85);backdrop-filter:blur(3px);box-shadow:0 4px 20px #00121e20;color:#ecfffa;text-shadow:0 1px 3px #071a23;pointer-events:none}
+.results-top{display:flex;justify-content:space-between;gap:8px;color:#9df7dd;font-size:11px;border-bottom:1px solid #b6f5ea44;padding-bottom:9px}
+#resultsPanel dl{margin:12px 0}.results-top strong{font-size:10px}
+#resultsPanel dt{font-size:10px;color:#a9cbd0;margin-top:9px}#resultsPanel dd{font-size:12px;line-height:1.5;margin:3px 0 0;letter-spacing:.04em}
+.result-current{padding-top:10px;border-top:1px solid #b6f5ea33}.result-current small{font-size:10px;color:#9df7dd}.result-current p{font-size:12px;line-height:1.6;margin:5px 0}
+#resultLog{list-style:none;margin:8px 0;padding:0;color:#b7d5d6;font-size:9px;line-height:1.6}#resultLog li:before{content:'✓ ';color:#83e2c8}.result-demo{display:block;color:#c1d4d8;font-size:9px;margin-top:9px}
+#resultsPanel.warning{border-color:#edb86a99}#resultsPanel.warning #resultRepair{color:#ffd19b}
+@media(max-width:1000px){#resultsPanel{right:12px;width:180px;padding:11px;top:127px}#resultsPanel dd,.result-current p{font-size:11px}#resultLog{display:none}}
+@media(max-height:700px){#resultsPanel{top:119px;max-height:calc(100vh - 220px)}#resultLog{display:none}#resultsPanel dt{margin-top:6px}#resultsPanel dl{margin:8px 0}}
+
+/* A small, independent disclosure; never forwards clicks into the 3D scene. */
+#languageControl{position:fixed;left:300px;top:26px;z-index:120;pointer-events:auto}
+#languageButton{box-sizing:border-box;width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;line-height:0;filter:none;border:1px solid #79efd177;border-radius:50%;background:#102832dd;color:#b5ffe9;cursor:pointer!important}
+#languageButton svg{display:block;flex:none;width:18px;height:18px;margin:0;filter:none;fill:none;stroke:currentColor;stroke-width:1.4}
+#languageButton:focus-visible,#languageMenu button:focus-visible{outline:2px solid #b5ffe9;outline-offset:3px}
+#languageMenu{position:absolute;left:38px;top:0;width:174px;padding:6px;border:1px solid #79efd166;border-radius:10px;background:#102832f5;box-shadow:0 8px 28px #0005}
+#languageMenu[hidden]{display:none}#languageMenu button{display:flex;justify-content:space-between;width:100%;padding:10px;background:transparent;border:0;text-align:left;color:#e4fffa;font-size:12px;cursor:pointer!important}
+#languageMenu button[aria-pressed=true]{background:#79efd125;border-radius:6px}#languageMenu span{font-size:10px;color:#79efd1}
+html[lang=en] #missionPanel{width:235px!important}html[lang=en] #resultsPanel{width:240px;max-height:calc(100vh - 180px);overflow:hidden;pointer-events:none}
+html[lang=en] .mission h1{font-size:15px!important}html[lang=en] #resultsPanel dd,html[lang=en] .result-current p{font-size:10px;line-height:1.55}
+html[lang=en] .mission #stageDescription,html[lang=en] .mission #objectives li{font-size:10px;letter-spacing:.015em}
+html[lang=en] .intro-copy h1{font-size:clamp(30px,3.8vw,62px);letter-spacing:0}html[lang=en] .intro-copy>p{font-size:14px}
+@media(max-height:700px){html[lang=en] #resultsPanel{max-height:calc(100vh - 170px)}}
+@media(max-width:1000px){html[lang=en] #missionPanel{width:195px!important}html[lang=en] #resultsPanel{width:190px}}
